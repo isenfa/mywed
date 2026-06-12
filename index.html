@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แนะนำตัว - ธนดล พฤทธิบุญญกุล</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Color Palette & Custom CSS Variables */
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(17, 24, 39, 0.7);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --accent-primary: #8b5cf6;
+            /* Violet */
+            --accent-secondary: #06b6d4;
+            /* Cyan */
+            --accent-glow: rgba(139, 92, 246, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', 'Noto Sans Thai', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Abstract glowing background circles */
+        .glow-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: 0;
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        .glow-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--accent-primary);
+            top: -100px;
+            left: -100px;
+            animation: float 8s ease-in-out infinite alternate;
+        }
+
+        .glow-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--accent-secondary);
+            bottom: -100px;
+            right: -100px;
+            animation: float 12s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(30px, 30px);
+            }
+        }
+
+        /* Main Container */
+        .profile-container {
+            max-width: 900px;
+            width: 100%;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            z-index: 10;
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hero / Profile Header Section */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 2.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem;
+            }
+        }
+
+        /* Avatar Container */
+        .avatar-wrapper {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            flex-shrink: 0;
+        }
+
+        .avatar-glow {
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(8px);
+            opacity: 0.75;
+            animation: pulse 3s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: scale(1.05);
+                opacity: 0.9;
+            }
+        }
+
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid var(--bg-color);
+            overflow: hidden;
+        }
+
+        .avatar-img svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Profile Details */
+        .profile-info {
+            flex-grow: 1;
+        }
+
+        .profile-info h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .profile-info h2 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--accent-secondary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .profile-info h2 {
+                justify-content: center;
+            }
+        }
+
+        .profile-info p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 1rem;
+            max-width: 600px;
+        }
+
+        /* Bio/Introduction Details Grid */
+        .bio-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .bio-meta {
+                justify-content: center;
+            }
+        }
+
+        .meta-tag {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .meta-tag:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .meta-tag i {
+            color: var(--accent-primary);
+        }
+
+        /* Section Headings */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .section-title i {
+            color: var(--accent-primary);
+        }
+
+        /* Grid for Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Skill Card Style */
+        .skill-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--skill-color, var(--accent-primary));
+            opacity: 0.7;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3),
+                0 0 15px 0 var(--skill-glow, rgba(139, 92, 246, 0.1));
+        }
+
+        .skill-icon-wrapper {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+            font-size: 1.5rem;
+            color: var(--skill-color, var(--accent-primary));
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover .skill-icon-wrapper {
+            background: var(--skill-color, var(--accent-primary));
+            color: #ffffff;
+            box-shadow: 0 0 12px var(--skill-color, var(--accent-primary));
+        }
+
+        .skill-name {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .skill-level {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        /* Skill Level Indicator Bar */
+        .skill-bar-bg {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: auto;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+            background: var(--skill-color, var(--accent-primary));
+            width: var(--skill-progress, 0%);
+            transition: width 1.5s cubic-bezier(0.1, 1, 0.1, 1);
+        }
+
+        /* Contact Section Styles */
+        .contact-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+            width: 100%;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateX(6px);
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--accent-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .contact-item:hover .contact-icon {
+            background: var(--accent-primary);
+            color: #ffffff;
+            box-shadow: 0 0 12px var(--accent-primary);
+        }
+
+        .contact-info-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-value {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-value:hover {
+            color: var(--accent-secondary);
+        }
+
+        /* Footer Section */
+        .profile-footer {
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+            margin-top: 1rem;
+        }
+
+        .profile-footer p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .heart-icon {
+            color: #ef4444;
+            animation: beat 1.2s infinite alternate;
+        }
+
+        @keyframes beat {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.25);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="glow-circle glow-1"></div>
+    <div class="glow-circle glow-2"></div>
+
+    <main class="profile-container">
+        <!-- Hero Header -->
+        <header class="profile-header">
+            <div class="avatar-wrapper">
+                <div class="avatar-glow"></div>
+                <div class="avatar-img">
+                    <img src="profile_pic.jpg" alt="นายธนดล พฤทธิบุญญกุล"
+                        style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+            </div>
+
+            <div class="profile-info">
+                <h1>นายธนดล พฤทธิบุญญกุล</h1>
+                <h2>
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    นักศึกษาปีที่ 2 สาขาวิชาวิทยาการคอมพิวเตอร์
+                </h2>
+                <p>
+                    สวัสดีครับ! ผมเป็นนักศึกษาชั้นปีที่ 2 ภาควิชาวิทยาการคอมพิวเตอร์ ที่มีความหลงใหลในการเขียนโค้ด
+                    การพัฒนาระบบ และการสร้างสรรค์นวัตกรรมใหม่ๆ ผ่านเทคโนโลยี
+                    มุ่งมั่นพัฒนาทักษะการทำงานของตนเองในด้านการเขียนโปรแกรมเพื่อสร้างโครงสร้างพื้นฐานและซอฟต์แวร์ที่มีประสิทธิภาพ
+                </p>
+                <div class="bio-meta">
+                    <div class="meta-tag">
+                        <i class="fa-solid fa-code"></i>
+                        <span>Computer Science</span>
+                    </div>
+                    <div class="meta-tag">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>ประเทศไทย</span>
+                    </div>
+                    <div class="meta-tag">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <span>Year 2 Student</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Skills Section -->
+        <section>
+            <h3 class="section-title">
+                <i class="fa-solid fa-code-branch"></i>
+                ทักษะการเขียนโปรแกรมและการพัฒนา (Skills)
+            </h3>
+            <div class="skills-grid">
+                <!-- HTML Card -->
+                <div class="skill-card"
+                    style="--skill-color: #e34f26; --skill-glow: rgba(227, 79, 38, 0.2); --skill-progress: 85%;">
+                    <div class="skill-icon-wrapper">
+                        <i class="fa-brands fa-html5"></i>
+                    </div>
+                    <h4 class="skill-name">HTML</h4>
+                    <p class="skill-level">การออกแบบโครงสร้างเว็บแบบ Semantic HTML
+                        และจัดทำหน้าเว็บที่เข้ากันได้ดีกับหน้าจอทุกรูปแบบ</p>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill"></div>
+                    </div>
+                </div>
+
+                <!-- C Card -->
+                <div class="skill-card"
+                    style="--skill-color: #659ad2; --skill-glow: rgba(101, 154, 210, 0.2); --skill-progress: 75%;">
+                    <div class="skill-icon-wrapper">
+                        <i class="fa-solid fa-c"></i>
+                    </div>
+                    <h4 class="skill-name">C Language</h4>
+                    <p class="skill-level">ความเข้าใจสถาปัตยกรรมคอมพิวเตอร์ โครงสร้างข้อมูล อัลกอริทึม
+                        และการจัดการหน่วยความจำ (Pointers)</p>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill"></div>
+                    </div>
+                </div>
+
+                <!-- Git Card -->
+                <div class="skill-card"
+                    style="--skill-color: #f05032; --skill-glow: rgba(240, 80, 50, 0.2); --skill-progress: 70%;">
+                    <div class="skill-icon-wrapper">
+                        <i class="fa-brands fa-git-alt"></i>
+                    </div>
+                    <h4 class="skill-name">Git</h4>
+                    <p class="skill-level">การใช้งานระบบ Version Control การกู้คืนเวอร์ชัน การจัดการ Branch
+                        และร่วมมือกันทำงานในโปรเจกต์ผ่าน GitHub</p>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill"></div>
+                    </div>
+                </div>
+
+                <!-- Python Card -->
+                <div class="skill-card"
+                    style="--skill-color: #3776ab; --skill-glow: rgba(55, 118, 171, 0.2); --skill-progress: 80%;">
+                    <div class="skill-icon-wrapper">
+                        <i class="fa-brands fa-python"></i>
+                    </div>
+                    <h4 class="skill-name">Python</h4>
+                    <p class="skill-level">การประยุกต์ใช้ในการเขียนโปรแกรมเชิงวัตถุ (OOP) การจัดการไฟล์
+                        ตลอดจนการพัฒนาสคริปต์อัตโนมัติ</p>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section>
+            <h3 class="section-title">
+                <i class="fa-solid fa-paper-plane"></i>
+                ช่องทางการติดต่อ (Contact Me)
+            </h3>
+            <div class="contact-card">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div class="contact-info-text">
+                        <span class="contact-label">เบอร์โทรศัพท์</span>
+                        <a href="tel:09X-XXX-XXXX" class="contact-value">0633849497</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div class="contact-info-text">
+                        <span class="contact-label">อีเมล</span>
+                        <a href="mailto:thanadol.pru@email.com" class="contact-value">thanadon181249@email.com</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fa-brands fa-github"></i>
+                    </div>
+                    <div class="contact-info-text">
+                        <span class="contact-label">GitHub</span>
+                        <a href="https://github.com" target="_blank" class="contact-value">github.com/thanadol-p</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="profile-footer">
+            <p>
+                จัดทำโดย นายธนดล พฤทธิบุญญกุล | พัฒนาด้วย <i class="fa-solid fa-heart heart-icon"></i> &amp;
+                คอนเซปต์โมเดิร์นดีไซน์
+            </p>
+        </footer>
+    </main>
+</body>
+
+</html>
